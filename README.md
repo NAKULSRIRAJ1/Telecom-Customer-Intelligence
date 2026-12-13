@@ -1,49 +1,156 @@
-# Telecom Customer Intelligence - UC05 Plan Fit & Retention
+# Telecom Customer Intelligence
+### UC05 – Telecom Customer Plan Fit & Retention
 
-Which customers should NovaLink Mobile's retention team review first, when they can only review **8%** of eligible customers?
+**Which customers should NovaLink Mobile's retention team review first when they can review only 8% of eligible customers?**
 
-This repo has one notebook that goes from the raw 600,000-line JSON file to a ranked review queue, with cleaning, statistics, classical ML, an MLP and a sponsor summary.
+Telecom Customer Intelligence is an end-to-end data analytics and machine learning project that identifies customers who may be at risk of churn and prioritizes them for retention review.
 
-## How to run
+The project processes a raw dataset of 600,000 records and follows a complete analytical workflow, including data intake, cleaning, SQL analysis, exploratory data analysis, statistical testing, machine learning, customer segmentation, and business recommendations.
 
-**Google Colab**
-1. Open `UC05_Telecom_Plan_Fit_Analysis.ipynb` in Colab (File -> Open notebook -> GitHub, paste this repo's link).
-2. Upload `data/UC05_Telecom_Plan_Fit_Unclean_600k.zip` in the Files panel and wait for the upload to finish.
-3. Runtime -> Run all (about 6-8 minutes on CPU).
+---
 
-**Jupyter / Anaconda**
+## Project Objective
+
+Help NovaLink Mobile's retention team make better use of limited review capacity by identifying and ranking customers with higher churn risk.
+
+The model-generated review queue is a decision-support tool. It helps staff prioritize customers for review; it does not guarantee that contacting a customer will prevent churn.
+
+## Project Workflow
+
+### Part 1 – Data Intake, Cleaning & SQL
+- Business problem definition and project framing.
+- HTTP GET data intake from a local server.
+- Schema validation and data-quality checks.
+- Duplicate removal: 600,000 to 592,800 records.
+- Label standardization and numeric range validation.
+- Data-quality logging and SQL analysis on a 50,000-record sample.
+
+### Part 2 – Business KPIs, EDA & Statistics
+- Business KPI tables with clearly defined denominators.
+- Exploratory analysis using charts and group-level counts.
+- Churn signal analysis across customer and service attributes.
+- 95% confidence interval for the churn rate.
+- Annual vs. Month-to-month contract z-test.
+- Statistical evaluation of the customer plan-fit hypothesis.
+
+### Part 3 – Machine Learning & Customer Segmentation
+- Time-based data split:
+  - Training: January–August 2025
+  - Validation: September–October 2025
+  - Testing: November–December 2025
+- Leakage checks and baseline model evaluation.
+- Logistic Regression, Decision Tree, Random Forest and Boosted Trees.
+- KMeans customer segmentation.
+- Next-month data usage prediction using regression.
+- Keras MLP evaluation across three random seeds.
+
+### Part 4 – Retention Prioritization & Business Recommendations
+- Model selection using validation results and bootstrap analysis.
+- Probability calibration and final test evaluation.
+- Top 8% customer review queue.
+- Cost, save-rate and capacity-curve analysis.
+- Error analysis across customer groups.
+- Reason codes to support staff review.
+- Customer plan-fit review list.
+- Model Card and Sponsor Summary.
+
+---
+
+## Key Results
+
+*Final test period: November–December 2025.*
+
+| Metric | Result |
+|---|---:|
+| Selected model | Logistic Regression |
+| Test ROC-AUC | 0.743 |
+| Customers in 8% review queue | 8,411 |
+| Actual churners in queue | 4,353 |
+| Churn rate in review queue | 51.8% |
+| Overall eligible-customer churn rate | 17.1% |
+| Lift over base churn rate | 3.0x |
+| Share of all churners reached | 24% |
+
+**Key business observation:** The analysis indicates that churn is more strongly associated with service experience factors such as customer satisfaction, support contacts, dropped calls, late bills and contract type than with plan fit alone.
+
+These findings support prioritizing service-experience signals when reviewing customers.
+
+---
+
+## Technology Stack
+
+- **Programming:** Python
+- **Data Analysis:** Pandas, NumPy
+- **Database & Querying:** SQL
+- **Visualization:** Matplotlib, Seaborn
+- **Machine Learning:** Scikit-learn
+- **Deep Learning:** TensorFlow / Keras
+- **Development Environment:** Jupyter Notebook, Google Colab
+
+## Repository Structure
+
+```text
+Telecom-Customer-Intelligence/
+│
+├── UC05_Telecom_Plan_Fit_Analysis.ipynb
+├── data/
+│   └── UC05_Telecom_Plan_Fit_Unclean_600k.zip
+├── outputs/
+│   ├── final_retention_queue.csv
+│   └── plan_fit_review.csv
+├── reports/
+│   └── sponsor_summary.md
+├── requirements.txt
+└── README.md
 ```
+
+## How to Run
+
+### Option 1 – Google Colab
+
+1. Open `UC05_Telecom_Plan_Fit_Analysis.ipynb` in Google Colab.
+2. Select **File → Open notebook → GitHub** and provide this repository's URL.
+3. Upload `data/UC05_Telecom_Plan_Fit_Unclean_600k.zip` using the Files panel.
+4. Wait for the upload to finish.
+5. Select **Runtime → Run all**.
+
+### Option 2 – Jupyter Notebook / Anaconda
+
+Install the required dependencies:
+
+```bash
 pip install -r requirements.txt
+```
+
+Launch Jupyter Notebook:
+
+```bash
 jupyter notebook UC05_Telecom_Plan_Fit_Analysis.ipynb
 ```
-Keep the `data/` folder next to the notebook. The notebook unzips the data itself.
 
-## Repo layout
-| Path | What it is |
-|---|---|
-| `UC05_Telecom_Plan_Fit_Analysis.ipynb` | the analysis notebook |
-| `data/UC05_Telecom_Plan_Fit_Unclean_600k.zip` | raw data (zipped, 26 MB) |
-| `requirements.txt` | Python packages |
-| `outputs/` | review queue and plan-fit list (CSV) |
-| `reports/sponsor_summary.md` | sponsor summary |
+Keep the `data/` directory alongside the notebook. The notebook handles extraction of the dataset.
 
-## Project parts
+**Important:** Run the notebook from the beginning to the end to reproduce the analysis and generated outputs.
 
-### Part 1 - Intake, cleaning and SQL
-Business question and framing prompt, HTTP GET intake from a local server, schema check, duplicate removal (600,000 -> 592,800 rows), label standardisation, numeric range checks with a data-quality log, and SQL practice on a 50k sample.
+## Project Deliverables
 
-### Part 2 - KPIs, EDA and statistics
-KPI tables with defined denominators, charts with group sizes, a signal audit of which columns move churn, a 95% CI for the churn rate, the Annual vs Month-to-month z-test and a test of the plan-fit idea.
+- End-to-end analytical Jupyter Notebook.
+- Data-quality and exploratory analysis.
+- Statistical test results.
+- Classification and regression model evaluations.
+- Customer segmentation.
+- Prioritized 8% retention review queue.
+- Customer plan-fit review list.
+- Model Card and Sponsor Summary.
 
-### Part 3 - Modelling
-Time-based split (Jan-Aug / Sep-Oct / Nov-Dec) with leakage checks, a score card baseline, logistic regression, decision tree, random forest, boosted trees, KMeans segments, next-month data regression with honest baselines, and a small Keras MLP over 3 seeds.
+## Business Recommendation
 
-### Part 4 - Decision, error analysis and summary
-Bootstrap model choice, calibration, one-time test on Nov-Dec, the 8% review queue with cost and save-rate analysis, capacity curve, error analysis by group, reason codes for staff routing, a plan-fit list, model card and the sponsor summary.
+Use the model's churn-risk ranking to prioritize the limited 8% customer review capacity. Retention staff should examine the associated service-experience signals and reason codes before deciding on an appropriate intervention.
 
-## Results (Nov-Dec test months)
-- Model: logistic regression (ties the MLP, beats trees/forest/boosting on validation)
-- Test ROC-AUC 0.743
-- 8% queue: 8,411 customers, 4,353 of them churn (51.8% vs 17.1% base rate, 3.0x lift), 24% of all churners reached
-- Churn is driven by service experience (satisfaction, support contacts, dropped calls, late bills, contract), not plan fit
-- Full write-up: `reports/sponsor_summary.md`
+The model should support human decision-making rather than replace it.
+
+---
+
+**Project:** UC05 – Telecom Customer Plan Fit & Retention  
+**Organization:** NovaLink Mobile (Business Scenario)  
+**Focus:** Data Analytics | Machine Learning | Customer Churn Prediction | Retention Prioritization
