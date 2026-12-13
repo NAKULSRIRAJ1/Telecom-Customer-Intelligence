@@ -1,0 +1,9 @@
+# raw data is unzipped at run time - only the zip is kept in git
+data/*.jsonl
+data/telecom_batch_download.jsonl
+data/*.csv
+data/sponsor_summary.md
+*.jsonl
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
