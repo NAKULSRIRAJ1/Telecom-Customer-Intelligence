@@ -24,6 +24,8 @@ Keep the `data/` folder next to the notebook. The notebook unzips the data itsel
 | `UC05_Telecom_Plan_Fit_Analysis.ipynb` | the analysis notebook |
 | `data/UC05_Telecom_Plan_Fit_Unclean_600k.zip` | raw data (zipped, 26 MB) |
 | `requirements.txt` | Python packages |
+| `outputs/` | review queue and plan-fit list (CSV) |
+| `reports/sponsor_summary.md` | sponsor summary |
 
 ## Project parts
 
@@ -36,4 +38,12 @@ KPI tables with defined denominators, charts with group sizes, a signal audit of
 ### Part 3 - Modelling
 Time-based split (Jan-Aug / Sep-Oct / Nov-Dec) with leakage checks, a score card baseline, logistic regression, decision tree, random forest, boosted trees, KMeans segments, next-month data regression with honest baselines, and a small Keras MLP over 3 seeds.
 
-*Status: part 3 of 4 done.*
+### Part 4 - Decision, error analysis and summary
+Bootstrap model choice, calibration, one-time test on Nov-Dec, the 8% review queue with cost and save-rate analysis, capacity curve, error analysis by group, reason codes for staff routing, a plan-fit list, model card and the sponsor summary.
+
+## Results (Nov-Dec test months)
+- Model: logistic regression (ties the MLP, beats trees/forest/boosting on validation)
+- Test ROC-AUC 0.743
+- 8% queue: 8,411 customers, 4,353 of them churn (51.8% vs 17.1% base rate, 3.0x lift), 24% of all churners reached
+- Churn is driven by service experience (satisfaction, support contacts, dropped calls, late bills, contract), not plan fit
+- Full write-up: `reports/sponsor_summary.md`
