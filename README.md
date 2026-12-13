@@ -30,4 +30,7 @@ Keep the `data/` folder next to the notebook. The notebook unzips the data itsel
 ### Part 1 - Intake, cleaning and SQL
 Business question and framing prompt, HTTP GET intake from a local server, schema check, duplicate removal (600,000 -> 592,800 rows), label standardisation, numeric range checks with a data-quality log, and SQL practice on a 50k sample.
 
-*Status: part 1 of 4 done.*
+### Part 2 - KPIs, EDA and statistics
+KPI tables with defined denominators, charts with group sizes, a signal audit of which columns move churn, a 95% CI for the churn rate, the Annual vs Month-to-month z-test and a test of the plan-fit idea.
+
+*Status: part 2 of 4 done.*
