@@ -33,4 +33,7 @@ Business question and framing prompt, HTTP GET intake from a local server, schem
 ### Part 2 - KPIs, EDA and statistics
 KPI tables with defined denominators, charts with group sizes, a signal audit of which columns move churn, a 95% CI for the churn rate, the Annual vs Month-to-month z-test and a test of the plan-fit idea.
 
-*Status: part 2 of 4 done.*
+### Part 3 - Modelling
+Time-based split (Jan-Aug / Sep-Oct / Nov-Dec) with leakage checks, a score card baseline, logistic regression, decision tree, random forest, boosted trees, KMeans segments, next-month data regression with honest baselines, and a small Keras MLP over 3 seeds.
+
+*Status: part 3 of 4 done.*
